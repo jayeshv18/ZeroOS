@@ -1,0 +1,10 @@
+.idea/
+cmake-build-*/
+build/
+
+*.o
+*.d
+*.elf
+*.bin
+*.iso
+*.img
