@@ -1,4 +1,4 @@
-/*• Because C cannot execute x86 I/O instructions directly, you'll write a tiny assembly function outb that sends a byte to an I/O port (out dx, al).*/
+; Because C cannot execute x86 I/O instructions directly, you'll write a tiny assembly function outb that sends a byte to an I/O port (out dx, al).
 
 global outb             ; make the label outb visible outside this file
 
@@ -11,3 +11,4 @@ outb:
     mov dx, [esp + 4]   ; move the address of the I/O port into the dx register
     out dx, al          ; send the data to the I/O port
     ret                 ; return to the calling function
+;Why dx and al? The x86 out instruction strictly requires the 16-bit port number to be in dx and the 8-bit data byte to be in al.
