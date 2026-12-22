@@ -120,17 +120,23 @@ Running `make clean` strips `*.o`, `src/*.o`, `kernel.elf`, `ZeroOS.iso`, and `i
 
 ```text
 ZeroOS/
-├── loader.s                  # Multiboot1 header, 4 KB aligned .bss stack, kmain jump
-├── linker.ld                 # Custom i386 ELF memory layout (entry: loader)
-├── Makefile                  # Build, GRUB2 ISO packaging, QEMU run, and clean targets
-├── src/
-│   ├── kmain.c               # C kernel entry point — int kmain(void)
-│   ├── io.s / io.h           # x86 I/O port assembly wrappers (outb, inb)
-│   ├── fb.c / fb.h           # VGA MMIO framebuffer & hardware cursor driver
-│   └── serial.c / serial.h   # COM1 (0x3F8) UART driver for kernel debug logging
+├── include/
+│   ├── fb.h                  # VGA framebuffer & cursor driver declarations
+│   ├── io.h                  # x86 I/O port wrapper declarations
+│   └── serial.h              # COM1 serial driver declarations
 ├── isodir/
 │   └── boot/grub/grub.cfg    # GRUB2 Multiboot1 boot entry
-└── references/               # Local OS dev documentation & book PDF
+├── references/               # Local OS dev documentation & book PDF
+├── src/
+│   ├── fb.c                  # VGA MMIO framebuffer & hardware cursor driver
+│   ├── io.s                  # x86 I/O port assembly wrappers (outb, inb)
+│   ├── kmain.c               # C kernel entry point — int kmain(void)
+│   └── serial.c              # COM1 (0x3F8) UART driver for kernel debug logging
+├── .gitignore
+├── linker.ld                 # Custom i386 ELF memory layout (entry: loader)
+├── loader.s                  # Multiboot1 header, 4 KB aligned .bss stack, kmain jump
+├── Makefile                  # Build, GRUB2 ISO packaging, QEMU run, and clean targets
+└── README.md
 ```
 
 ---
