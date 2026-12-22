@@ -1,6 +1,6 @@
 <div align="center">
 
-# `ZERO // OS`
+<img src="assets/OS.png" alt="ZeroOS Banner" width="100%" />
 
 **A minimal, freestanding 32-bit x86 operating system kernel engineered from bare metal.**
 
