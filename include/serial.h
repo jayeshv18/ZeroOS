@@ -18,10 +18,8 @@
 
 
 #define SERIAL_COM1_BASE 0x3F8 /* COM1 base port */
-#define SERIAL_DATA_PORT(base) (base) /*Sends the high & low 8 bits of the 16-bit divisor.*/
-#define SERIAL_FIFO_COMMAND_PORT(base) (base + 2)
-#define SERIAL_LINE_COMMAND_PORT(base) (base + 3) /*Turns on DLAB (Bit 7 = 1), switching the serial chip into speed-configuration mode.*/
-#define SERIAL_MODEM_COMMAND_PORT(base) (base + 4)
-#define SERIAL_LINE_STATUS_PORT(base) (base + 5)
 
-#define SERIAL_LINE_ENABLE_DLAB 0x80 /*Tells the serial port to expect first the highest 8 bits on the data port, then the lowest 8 bits will follow*/
+
+
+
+#endif
