@@ -7,6 +7,7 @@ global inb
 ; stack: [esp + 8] the data byte
 ;        [esp + 4] the I/O port
 ;        [esp] return address
+;out instruction writes a byte, word, or doubleword from a CPU register (al, ax, or eax) to a hardware I/O port address (dx or an 8-bit immediate).
 
 
 outb:
@@ -20,6 +21,7 @@ outb:
 ; inb - returns a byte from the given I/O port
 ; stack: [esp + 4] the address of the I/O port
 ;        [esp]  return address
+;inb is used to read a single byte (8 bits) from a hardware I/O port into the AL register.
 inb:
     mov dx, [esp + 4]  ;move the address of the I/O port to the dx register
     in al,dx  ;read a byte from the I/O port and store it in the al register
