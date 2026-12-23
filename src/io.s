@@ -23,6 +23,7 @@ outb:
 ;        [esp]  return address
 ;inb is used to read a single byte (8 bits) from a hardware I/O port into the AL register.
 inb:
+    xor eax, eax ; clear upper 24 bits of eax so return value is clean
     mov dx, [esp + 4]  ;move the address of the I/O port to the dx register
     in al,dx  ;read a byte from the I/O port and store it in the al register
     ret  ;return the read byte (stored in al) to the calling function

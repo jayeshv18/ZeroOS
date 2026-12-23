@@ -16,9 +16,36 @@
 * then the lowest 8 bits. This is done by sending 0x80 to the line command port.
  */
 
-
+/*Standard PC serial port base I/O addresses*/
 #define SERIAL_COM1_BASE 0x3F8 /* COM1 base port */
+#define SERIAL_COM2_BASE 0x2F8
+#define SERIAL_COM3_BASE 0x3E8
+#define SERIAL_COM4_BASE 0x2E8
 
+/* Register offsets relative to a COM base port.
+ Register meaning depends on DLAB (bit 7 of line control register):
+ DLAB = 0: +0 = TX/RX data, +1 = interrupt enable
+ DLAB = 1: +0 = divisor latch low (DLL), +1 = divisor latch high (DLM)
+ */
+#define SERIAL_DATA_PORT(base)          ((base) + 0)
+#define SERIAL_DIV_HIGH_PORT(base)      ((base) + 1)
+#define SERIAL_FIFO_COMMAND_PORT(base)  ((base) + 2)
+#define SERIAL_LINE_COMMAND_PORT(base)  ((base) + 3)
+#define SERIAL_MODEM_COMMAND_PORT(base) ((base) + 4)
+#define SERIAL_LINE_STATUS_PORT(base)   ((base) + 5)
+
+/* Line control / FIFO / modem configuration values. */
+#define SERIAL_LINE_ENABLE_DLAB 0x80 /* Enable Divisor Latch Access Bit */
+#define SERIAL_LINE_8N1         0x03 /* 8 data bits, no parity, 1 stop bit, DLAB=0 */
+#define SERIAL_FIFO_CLEAR_14    0xC7 /* Enable FIFO, clear RX/TX, 14-byte threshold */
+#define SERIAL_MODEM_RTS_DTR    0x03 /* Assert RTS and DTR (polling mode, IRQs off) */
+#define SERIAL_THRE_MASK        0x20 /* Bit 5: Transmitter Holding Register Empty */
+
+/* Initialize UART baud rate, line format, FIFOs, and modem control pins. */
+void serial_init(unsigned short com, unsigned short divisor);
+
+/* Write len bytes from buf to COM port; returns number of bytes written. */
+int serial_write(unsigned short com, const char *buf, unsigned int len);
 
 
 
