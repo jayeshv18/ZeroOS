@@ -4,6 +4,7 @@
 
 extern void gdt_flush(unsigned int desc_addr);
 
+/* gdt_table is the actual array of 8-byte segment descriptors in RAM (3 entries = 24 bytes total). */
 static struct gdt_seg  gdt_table[GDT_COUNT]; /* The actual segment table */
 static struct gdt_desc gdt_ptr;               /* 6-byte pointer for lgdt */
 
