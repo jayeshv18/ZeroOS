@@ -11,25 +11,20 @@
 #ifndef GDT_H
 #define GDT_H
 
-#define GDT_NULL_SELECTOR 0x00U
-#define GDT_CODE_SELECTOR 0x08U
-#define GDT_DATA_SELECTOR 0x10U
-
 struct gdt_ptr {
-    unsigned short limit; /* 16 bits: sizeof(table) - 1 */
-    unsigned int   base;  /* 32 bits: linear address of GDT */
+    unsigned short limit;
+    unsigned int base;
 } __attribute__((packed));
 
 struct gdt_entry {
     unsigned short limit_low;
     unsigned short base_low;
-    unsigned char  base_middle;
-    unsigned char  access;
-    unsigned char  granularity;
-    unsigned char  base_high;
+    unsigned char base_mid;
+    unsigned char access;
+    unsigned char flags_limit;
+    unsigned char base_high;
 } __attribute__((packed));
 
-/* Install ZeroOS's flat 32-bit ring-0 GDT and reload segment registers. */
 void gdt_init(void);
 
 #endif

@@ -12,6 +12,6 @@ gdt_flush:
     mov gs, ax
     mov ss, ax  ; Reload stack segment register
 
-    jmp 0x08:.done  ; Far jump to reload CS with kernel code selector
-.done:
+    jmp 0x08:.flush  ; Far jump to reload CS with kernel code selector
+.flush:
     ret

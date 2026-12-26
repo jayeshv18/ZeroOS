@@ -1,5 +1,5 @@
 # Object files required to build the kernel
-OBJECTS = loader.o src/kmain.o src/io.o src/fb.o src/serial.o
+OBJECTS = loader.o src/kmain.o src/io.o src/fb.o src/serial.o src/gdt.o src/gdt_flush.o
 
 # Compiler and flags for bare-metal 32-bit C code
 CC = gcc
